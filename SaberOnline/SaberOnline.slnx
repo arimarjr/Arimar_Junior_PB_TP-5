@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SaberOnline.Tests/SaberOnline.Tests.csproj" />
+  <Project Path="SaberOnline/SaberOnline.csproj" />
+</Solution>

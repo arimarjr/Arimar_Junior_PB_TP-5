@@ -1,0 +1,57 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<h2 class="mb-4">Painel do SaberOnline</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card card-painel text-center">
+            <div class="card-body">
+                <div class="numero-painel">@Model.TotalAlunos</div>
+                <div>Alunos cadastrados</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-painel text-center">
+            <div class="card-body">
+                <div class="numero-painel">@Model.TotalCursos</div>
+                <div>Cursos</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-painel text-center">
+            <div class="card-body">
+                <div class="numero-painel">@Model.MatriculasEmAndamento</div>
+                <div>Matriculas em andamento</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-painel text-center">
+            <div class="card-body">
+                <div class="numero-painel">@Model.AlunosNaFila</div>
+                <div>Alunos na lista de espera</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-3 d-grid">
+        <a class="btn btn-primary btn-lg" href="/Matriculas/Nova">Nova matricula</a>
+    </div>
+    <div class="col-md-3 d-grid">
+        <a class="btn btn-success btn-lg" href="/Cursos">Cursos</a>
+    </div>
+    <div class="col-md-3 d-grid">
+        <a class="btn btn-warning btn-lg" href="/ListaEspera">Lista de espera</a>
+    </div>
+    <div class="col-md-3 d-grid">
+        <a class="btn btn-secondary btn-lg" href="/Relatorio">Relatorio</a>
+    </div>
+</div>

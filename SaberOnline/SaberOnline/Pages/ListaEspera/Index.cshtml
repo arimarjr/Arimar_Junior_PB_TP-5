@@ -1,0 +1,46 @@
+@page
+@model SaberOnline.Pages.ListaEspera.IndexModel
+@{
+    ViewData["Title"] = "Lista de espera";
+}
+
+<h2 class="mb-3">Lista de espera</h2>
+
+@if (Model.Grupos.Count == 0)
+{
+    <div class="alert alert-info">Nenhum aluno na lista de espera.</div>
+}
+
+@foreach (var grupo in Model.Grupos)
+{
+    <div class="card mb-3">
+        <div class="card-header"><strong>@grupo.Key</strong></div>
+        <div class="card-body">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>Posicao</th>
+                        <th>Aluno</th>
+                        <th>Data da solicitacao</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in grupo)
+                    {
+                        <tr>
+                            <td>@item.Posicao</td>
+                            <td>@item.Aluno?.Nome</td>
+                            <td>@item.DataSolicitacao.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                <form method="post" asp-page-handler="Remover" asp-route-id="@item.Id">
+                                    <button type="submit" class="btn btn-sm btn-danger">Remover da fila</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

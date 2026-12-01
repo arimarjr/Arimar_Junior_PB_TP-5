@@ -1,0 +1,38 @@
+@page
+@model SaberOnline.Pages.Notificacoes.IndexModel
+@{
+    ViewData["Title"] = "Notificacoes";
+}
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Notificacoes de @Model.Aluno.Nome</h4>
+        <a class="btn btn-secondary" href="/Alunos">Voltar para Alunos</a>
+    </div>
+    <div class="card-body">
+        @if (Model.Notificacoes.Count == 0)
+        {
+            <p class="mb-0">Nenhuma notificacao para este aluno.</p>
+        }
+        else
+        {
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Mensagem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var notificacao in Model.Notificacoes)
+                    {
+                        <tr>
+                            <td>@notificacao.DataEnvio.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@notificacao.Mensagem</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

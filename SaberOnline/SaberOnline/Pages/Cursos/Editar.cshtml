@@ -1,0 +1,52 @@
+@page "{id:int}"
+@model SaberOnline.Pages.Cursos.EditarModel
+@{
+    ViewData["Title"] = "Editar curso";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h4 class="mb-0">Editar curso</h4>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Curso.Nome" class="form-label">Nome</label>
+                <input asp-for="Curso.Nome" class="form-control" />
+                <span asp-validation-for="Curso.Nome" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Curso.Area" class="form-label">Area</label>
+                <input asp-for="Curso.Area" class="form-control" />
+                <span asp-validation-for="Curso.Area" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Curso.Nivel" class="form-label">Nivel</label>
+                <input asp-for="Curso.Nivel" class="form-control" />
+                <span asp-validation-for="Curso.Nivel" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Curso.CargaHoraria" class="form-label">Carga horaria</label>
+                <input asp-for="Curso.CargaHoraria" class="form-control" />
+                <span asp-validation-for="Curso.CargaHoraria" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Curso.Vagas" class="form-label">Vagas</label>
+                <input asp-for="Curso.Vagas" class="form-control" />
+                <span asp-validation-for="Curso.Vagas" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Curso.Preco" class="form-label">Preco</label>
+                <input asp-for="Curso.Preco" class="form-control" />
+                <span asp-validation-for="Curso.Preco" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a asp-page="Index" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

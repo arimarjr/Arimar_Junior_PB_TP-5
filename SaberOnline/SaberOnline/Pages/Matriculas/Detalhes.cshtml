@@ -1,0 +1,102 @@
+@page "{id:int}"
+@model SaberOnline.Pages.Matriculas.DetalhesModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Detalhes da matricula";
+    var culturaBr = new CultureInfo("pt-BR");
+    var m = Model.Matricula;
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header"><strong>Aluno</strong></div>
+            <div class="card-body">
+                <p class="mb-1">@m.Aluno?.Nome</p>
+                <p class="mb-1">@m.Aluno?.Email</p>
+                <p class="mb-0">@m.Aluno?.Telefone</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header"><strong>Curso</strong></div>
+            <div class="card-body">
+                <p class="mb-1">@m.Curso?.Nome</p>
+                <p class="mb-1">@m.Curso?.Area - @m.Curso?.Nivel</p>
+                <p class="mb-1">Carga horaria: @m.Curso?.CargaHoraria horas</p>
+                <p class="mb-0">Preco: @m.Curso?.Preco.ToString("C", culturaBr)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header"><strong>Matricula</strong></div>
+            <div class="card-body">
+                <p class="mb-1">Data de inicio: @m.DataInicio.ToString("dd/MM/yyyy")</p>
+                <p class="mb-1">Situacao: @m.Situacao</p>
+                <p class="mb-1">Conclusao: @m.PercentualConclusao%</p>
+                <p class="mb-1">Pagamento: @m.StatusPagamento</p>
+                <p class="mb-1">Valor pago: @m.ValorPago.ToString("C", culturaBr)</p>
+                @if (m.DataCancelamento != null)
+                {
+                    <p class="mb-0">Cancelada em: @m.DataCancelamento.Value.ToString("dd/MM/yyyy")</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header"><strong>Acoes</strong></div>
+    <div class="card-body d-flex gap-2 flex-wrap">
+        @if (m.Situacao != "Cancelado" && m.StatusPagamento == "PENDENTE")
+        {
+            <form method="post" asp-page-handler="Pagar" asp-route-id="@m.Id">
+                <button type="submit" class="btn btn-success">Confirmar pagamento</button>
+            </form>
+        }
+        @if (m.Situacao == "Cursando")
+        {
+            <form method="post" asp-page-handler="Concluir" asp-route-id="@m.Id">
+                <button type="submit" class="btn btn-primary">Concluir curso</button>
+            </form>
+            <form method="post" asp-page-handler="Cancelar" asp-route-id="@m.Id" onsubmit="return confirm('Deseja realmente cancelar esta matricula?');">
+                <button type="submit" class="btn btn-danger">Cancelar matricula</button>
+            </form>
+        }
+        @if (m.Situacao == "Concluido" && m.StatusPagamento == "PAGO" && m.Certificado == null)
+        {
+            <form method="post" asp-page-handler="Certificado" asp-route-id="@m.Id">
+                <button type="submit" class="btn btn-warning">Emitir certificado</button>
+            </form>
+        }
+        @if (m.Situacao == "Concluido" && m.Avaliacao == null)
+        {
+            <a class="btn btn-info" asp-page="Avaliar" asp-route-id="@m.Id">Avaliar curso</a>
+        }
+        <a class="btn btn-secondary" asp-page="Index">Voltar</a>
+    </div>
+</div>
+
+@if (m.Certificado != null)
+{
+    <div class="card mb-3">
+        <div class="card-header"><strong>Certificado</strong></div>
+        <div class="card-body">
+            <p class="mb-1">Codigo: @m.Certificado.CodigoAutenticacao</p>
+            <a asp-page="Certificado" asp-route-id="@m.Id">Ver certificado</a>
+        </div>
+    </div>
+}
+
+@if (m.Avaliacao != null)
+{
+    <div class="card mb-3">
+        <div class="card-header"><strong>Avaliacao</strong></div>
+        <div class="card-body">
+            <p class="mb-1 text-warning fs-4">@(new string('★', m.Avaliacao.Nota))</p>
+            <p class="mb-0">@m.Avaliacao.Comentario</p>
+        </div>
+    </div>
+}

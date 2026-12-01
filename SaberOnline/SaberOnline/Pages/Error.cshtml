@@ -1,0 +1,19 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Erro";
+}
+
+<h1 class="text-danger">Erro.</h1>
+<h2 class="text-danger">Ocorreu um erro ao processar a sua solicitacao.</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>Codigo da solicitacao:</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<p>
+    <a class="btn btn-primary" href="/">Voltar para o inicio</a>
+</p>

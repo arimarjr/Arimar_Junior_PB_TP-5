@@ -1,0 +1,25 @@
+@page "{id:int}"
+@model SaberOnline.Pages.Matriculas.AvaliarModel
+@{
+    ViewData["Title"] = "Avaliar curso";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h4 class="mb-0">Avaliar curso</h4>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Nota" class="form-label">Nota</label>
+                <select asp-for="Nota" asp-items="Model.Notas" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Comentario" class="form-label">Comentario</label>
+                <textarea asp-for="Comentario" class="form-control" rows="3" maxlength="300"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Enviar avaliacao</button>
+            <a asp-page="Detalhes" asp-route-id="@RouteData.Values["id"]" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>

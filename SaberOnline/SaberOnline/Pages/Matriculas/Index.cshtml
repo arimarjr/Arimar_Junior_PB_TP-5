@@ -1,0 +1,45 @@
+@page
+@model SaberOnline.Pages.Matriculas.IndexModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Matriculas";
+    var culturaBr = new CultureInfo("pt-BR");
+}
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Matriculas</h4>
+        <a class="btn btn-primary" asp-page="Nova">Nova matricula</a>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Aluno</th>
+                    <th>Curso</th>
+                    <th>Data de inicio</th>
+                    <th>Situacao</th>
+                    <th>Pagamento</th>
+                    <th>Valor pago</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var matricula in Model.Matriculas)
+                {
+                    var corSituacao = matricula.Situacao == "Cursando" ? "bg-primary" : matricula.Situacao == "Concluido" ? "bg-success" : "bg-secondary";
+                    var corPagamento = matricula.StatusPagamento == "PAGO" ? "bg-success" : "bg-warning text-dark";
+                    <tr>
+                        <td>@matricula.Aluno?.Nome</td>
+                        <td>@matricula.Curso?.Nome</td>
+                        <td>@matricula.DataInicio.ToString("dd/MM/yyyy")</td>
+                        <td><span class="badge @corSituacao">@matricula.Situacao</span></td>
+                        <td><span class="badge @corPagamento">@matricula.StatusPagamento</span></td>
+                        <td>@matricula.ValorPago.ToString("C", culturaBr)</td>
+                        <td><a class="btn btn-sm btn-secondary" asp-page="Detalhes" asp-route-id="@matricula.Id">Detalhes</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

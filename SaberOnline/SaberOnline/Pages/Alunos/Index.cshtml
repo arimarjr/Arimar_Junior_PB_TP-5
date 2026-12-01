@@ -1,0 +1,43 @@
+@page
+@model SaberOnline.Pages.Alunos.IndexModel
+@{
+    ViewData["Title"] = "Alunos";
+}
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Alunos</h4>
+        <a class="btn btn-primary" asp-page="Criar">Novo aluno</a>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Telefone</th>
+                    <th>Data de nascimento</th>
+                    <th>Matriculas</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var aluno in Model.Alunos)
+                {
+                    <tr>
+                        <td>@aluno.Nome</td>
+                        <td>@aluno.Email</td>
+                        <td>@aluno.Telefone</td>
+                        <td>@aluno.DataNascimento.ToString("dd/MM/yyyy")</td>
+                        <td>@aluno.Matriculas.Count</td>
+                        <td>
+                            <a class="btn btn-sm btn-secondary" asp-page="Editar" asp-route-id="@aluno.Id">Editar</a>
+                            <a class="btn btn-sm btn-danger" asp-page="Excluir" asp-route-id="@aluno.Id">Excluir</a>
+                            <a class="btn btn-sm btn-info" href="/Notificacoes?alunoId=@aluno.Id">Notificacoes</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

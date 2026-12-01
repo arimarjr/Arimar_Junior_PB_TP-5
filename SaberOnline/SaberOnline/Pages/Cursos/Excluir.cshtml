@@ -1,0 +1,22 @@
+@page "{id:int}"
+@model SaberOnline.Pages.Cursos.ExcluirModel
+@{
+    ViewData["Title"] = "Excluir curso";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h4 class="mb-0">Excluir curso</h4>
+    </div>
+    <div class="card-body">
+        @if (Model.MensagemErro != null)
+        {
+            <div class="alert alert-danger">@Model.MensagemErro</div>
+        }
+        <p>Deseja realmente excluir o curso <strong>@Model.Curso.Nome</strong>?</p>
+        <form method="post">
+            <button type="submit" class="btn btn-danger">Excluir</button>
+            <a asp-page="Index" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+@page
+@model SaberOnline.Pages.Matriculas.NovaModel
+@{
+    ViewData["Title"] = "Nova matricula";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h4 class="mb-0">Nova matricula</h4>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="AlunoId" class="form-label">Aluno</label>
+                <select asp-for="AlunoId" asp-items="Model.Alunos" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="CursoId" class="form-label">Curso</label>
+                <select asp-for="CursoId" asp-items="Model.Cursos" class="form-select"></select>
+            </div>
+            <button type="submit" class="btn btn-primary">Matricular</button>
+            <a asp-page="Index" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>
