@@ -4,35 +4,37 @@
     ViewData["Title"] = "Editar aluno";
 }
 
-<div class="card">
+<div class="card form-card">
     <div class="card-header">
         <h4 class="mb-0">Editar aluno</h4>
     </div>
     <div class="card-body">
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="mb-3">
+            <div class="row">
+            <div class="mb-3 col-md-6">
                 <label asp-for="Aluno.Nome" class="form-label">Nome</label>
                 <input asp-for="Aluno.Nome" class="form-control" />
                 <span asp-validation-for="Aluno.Nome" class="text-danger"></span>
             </div>
-            <div class="mb-3">
-                <label asp-for="Aluno.Email" class="form-label">Email</label>
+            <div class="mb-3 col-md-6">
+                <label asp-for="Aluno.Email" class="form-label">E-mail</label>
                 <input asp-for="Aluno.Email" class="form-control" />
                 <span asp-validation-for="Aluno.Email" class="text-danger"></span>
             </div>
-            <div class="mb-3">
+            <div class="mb-3 col-md-6">
                 <label asp-for="Aluno.Telefone" class="form-label">Telefone</label>
                 <input asp-for="Aluno.Telefone" class="form-control" />
                 <span asp-validation-for="Aluno.Telefone" class="text-danger"></span>
             </div>
-            <div class="mb-3">
+            <div class="mb-3 col-md-6">
                 <label asp-for="Aluno.DataNascimento" class="form-label">Data de nascimento</label>
                 <input asp-for="Aluno.DataNascimento" type="date" class="form-control" />
                 <span asp-validation-for="Aluno.DataNascimento" class="text-danger"></span>
             </div>
+            </div>
             <button type="submit" class="btn btn-primary">Salvar</button>
-            <a asp-page="Index" class="btn btn-secondary">Voltar</a>
+            <a asp-page="Index" class="btn btn-outline-secondary">Voltar</a>
         </form>
     </div>
 </div>

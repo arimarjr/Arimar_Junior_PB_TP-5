@@ -2,11 +2,14 @@
 @model SaberOnline.Pages.Matriculas.DetalhesModel
 @using System.Globalization
 @{
-    ViewData["Title"] = "Detalhes da matricula";
+    ViewData["Title"] = "Detalhes da matrícula";
     var culturaBr = new CultureInfo("pt-BR");
     var m = Model.Matricula;
+    var corSituacao = m.Situacao == "Cursando" ? "bg-primary" : m.Situacao == "Concluido" ? "bg-success" : "bg-secondary";
+    var corPagamento = m.StatusPagamento == "PAGO" ? "bg-success" : "bg-warning text-dark";
 }
 
+<div class="page-header"><div><h1>Detalhes da matrícula</h1><p>Acompanhe o progresso e as ações disponíveis.</p></div></div>
 <div class="row">
     <div class="col-md-4">
         <div class="card mb-3">
@@ -24,19 +27,19 @@
             <div class="card-body">
                 <p class="mb-1">@m.Curso?.Nome</p>
                 <p class="mb-1">@m.Curso?.Area - @m.Curso?.Nivel</p>
-                <p class="mb-1">Carga horaria: @m.Curso?.CargaHoraria horas</p>
-                <p class="mb-0">Preco: @m.Curso?.Preco.ToString("C", culturaBr)</p>
+                <p class="mb-1">Carga horária: @m.Curso?.CargaHoraria horas</p>
+                <p class="mb-0">Preço: @m.Curso?.Preco.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="card mb-3">
-            <div class="card-header"><strong>Matricula</strong></div>
+            <div class="card-header"><strong>Matrícula</strong></div>
             <div class="card-body">
-                <p class="mb-1">Data de inicio: @m.DataInicio.ToString("dd/MM/yyyy")</p>
-                <p class="mb-1">Situacao: @m.Situacao</p>
-                <p class="mb-1">Conclusao: @m.PercentualConclusao%</p>
-                <p class="mb-1">Pagamento: @m.StatusPagamento</p>
+                <p class="mb-1">Data de início: @m.DataInicio.ToString("dd/MM/yyyy")</p>
+                <p class="mb-1">Situação: <span class="badge @corSituacao">@(m.Situacao == "Concluido" ? "Concluído" : m.Situacao)</span></p>
+                <p class="mb-1">Conclusão: @m.PercentualConclusao%</p>
+                <p class="mb-1">Pagamento: <span class="badge @corPagamento">@m.StatusPagamento</span></p>
                 <p class="mb-1">Valor pago: @m.ValorPago.ToString("C", culturaBr)</p>
                 @if (m.DataCancelamento != null)
                 {
@@ -48,7 +51,16 @@
 </div>
 
 <div class="card mb-3">
-    <div class="card-header"><strong>Acoes</strong></div>
+    <div class="card-header"><strong>Progresso</strong></div>
+    <div class="card-body"><div class="linha-tempo">
+        <span class="feito">Matriculado - feito</span>
+        <span class="@(m.StatusPagamento == "PAGO" ? "feito" : "")">Pago@(m.StatusPagamento == "PAGO" ? " - feito" : "")</span>
+        <span class="@(m.Situacao == "Concluido" ? "feito" : "")">Concluído@(m.Situacao == "Concluido" ? " - feito" : "")</span>
+        <span class="@(m.Certificado != null ? "feito" : "")">Certificado@(m.Certificado != null ? " - feito" : "")</span>
+    </div></div>
+</div>
+<div class="card mb-3">
+    <div class="card-header"><strong>Ações</strong></div>
     <div class="card-body d-flex gap-2 flex-wrap">
         @if (m.Situacao != "Cancelado" && m.StatusPagamento == "PENDENTE")
         {
@@ -61,8 +73,8 @@
             <form method="post" asp-page-handler="Concluir" asp-route-id="@m.Id">
                 <button type="submit" class="btn btn-primary">Concluir curso</button>
             </form>
-            <form method="post" asp-page-handler="Cancelar" asp-route-id="@m.Id" onsubmit="return confirm('Deseja realmente cancelar esta matricula?');">
-                <button type="submit" class="btn btn-danger">Cancelar matricula</button>
+            <form method="post" asp-page-handler="Cancelar" asp-route-id="@m.Id">
+                <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Confirma o cancelamento desta matrícula?')">Cancelar matrícula</button>
             </form>
         }
         @if (m.Situacao == "Concluido" && m.StatusPagamento == "PAGO" && m.Certificado == null)
@@ -73,9 +85,13 @@
         }
         @if (m.Situacao == "Concluido" && m.Avaliacao == null)
         {
-            <a class="btn btn-info" asp-page="Avaliar" asp-route-id="@m.Id">Avaliar curso</a>
+            <a class="btn btn-outline-primary" asp-page="Avaliar" asp-route-id="@m.Id">Avaliar curso</a>
         }
-        <a class="btn btn-secondary" asp-page="Index">Voltar</a>
+        @if (m.Certificado != null)
+        {
+            <a class="btn btn-outline-primary" asp-page="Certificado" asp-route-id="@m.Id">Ver certificado</a>
+        }
+        <a class="btn btn-outline-secondary" asp-page="Index">Voltar</a>
     </div>
 </div>
 
@@ -84,8 +100,7 @@
     <div class="card mb-3">
         <div class="card-header"><strong>Certificado</strong></div>
         <div class="card-body">
-            <p class="mb-1">Codigo: @m.Certificado.CodigoAutenticacao</p>
-            <a asp-page="Certificado" asp-route-id="@m.Id">Ver certificado</a>
+            <p class="mb-1">Código: @m.Certificado.CodigoAutenticacao</p>
         </div>
     </div>
 }
@@ -93,7 +108,7 @@
 @if (m.Avaliacao != null)
 {
     <div class="card mb-3">
-        <div class="card-header"><strong>Avaliacao</strong></div>
+        <div class="card-header"><strong>Avaliação</strong></div>
         <div class="card-body">
             <p class="mb-1 text-warning fs-4">@(new string('★', m.Avaliacao.Nota))</p>
             <p class="mb-0">@m.Avaliacao.Comentario</p>

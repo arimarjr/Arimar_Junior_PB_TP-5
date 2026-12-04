@@ -6,22 +6,19 @@
     var culturaBr = new CultureInfo("pt-BR");
 }
 
+<div class="page-header"><div><h1>Cursos</h1><p>Gerencie os cursos cadastrados.</p></div><a class="btn btn-primary" asp-page="Criar">Novo curso</a></div>
 <div class="card">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <h4 class="mb-0">Cursos</h4>
-        <a class="btn btn-primary" asp-page="Criar">Novo curso</a>
-    </div>
     <div class="card-body">
-        <table class="table table-striped">
+        <div class="table-responsive"><table class="table table-hover">
             <thead>
                 <tr>
                     <th>Nome</th>
-                    <th>Area</th>
-                    <th>Nivel</th>
-                    <th>Carga horaria</th>
-                    <th>Vagas restantes</th>
-                    <th>Preco</th>
-                    <th>Nota media</th>
+                    <th>Área</th>
+                    <th>Nível</th>
+                    <th class="text-end">Carga horária</th>
+                    <th class="text-end">Vagas restantes</th>
+                    <th class="text-end">Preço</th>
+                    <th class="text-end">Nota média</th>
                     <th></th>
                 </tr>
             </thead>
@@ -32,23 +29,20 @@
                         <td>@curso.Nome</td>
                         <td>@curso.Area</td>
                         <td>@curso.Nivel</td>
-                        <td>@curso.CargaHoraria h</td>
-                        <td>
-                            @curso.Vagas
-                            @if (curso.Vagas == 0)
-                            {
-                                <span class="badge bg-danger">Lotado</span>
-                            }
+                        <td class="text-end">@curso.CargaHoraria h</td>
+                        <td class="text-end">
+                            <span class="badge @(curso.Vagas == 0 ? "bg-danger" : "bg-success")">@(curso.Vagas == 0 ? "Lotado" : curso.Vagas.ToString())</span>
                         </td>
-                        <td>@curso.Preco.ToString("C", culturaBr)</td>
-                        <td>@(curso.NotaMedia == 0 ? "Sem avaliacao" : curso.NotaMedia.ToString("0.0", culturaBr))</td>
-                        <td>
-                            <a class="btn btn-sm btn-secondary" asp-page="Editar" asp-route-id="@curso.Id">Editar</a>
-                            <a class="btn btn-sm btn-danger" asp-page="Excluir" asp-route-id="@curso.Id">Excluir</a>
+                        <td class="text-end">@curso.Preco.ToString("C", culturaBr)</td>
+                        <td class="text-end"><span class="@(curso.NotaMedia == 0 ? "text-muted" : "")">@(curso.NotaMedia == 0 ? "Sem avaliação" : "★ " + curso.NotaMedia.ToString("0.0", culturaBr))</span></td>
+                        <td><div class="acoes">
+                            <a class="btn btn-sm btn-outline-secondary" asp-page="Editar" asp-route-id="@curso.Id">Editar</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-page="Excluir" asp-route-id="@curso.Id">Excluir</a>
+                            </div>
                         </td>
                     </tr>
                 }
             </tbody>
-        </table>
+        </table></div>
     </div>
 </div>

@@ -3,44 +3,26 @@
 @{
     ViewData["Title"] = "Lista de espera";
 }
-
-<h2 class="mb-3">Lista de espera</h2>
-
+<div class="page-header"><div><h1>Lista de espera</h1><p>Alunos que aguardam uma vaga nos cursos.</p></div></div>
 @if (Model.Grupos.Count == 0)
 {
-    <div class="alert alert-info">Nenhum aluno na lista de espera.</div>
+    <div class="card"><div class="card-body text-muted">Ninguém na lista de espera no momento.</div></div>
 }
-
 @foreach (var grupo in Model.Grupos)
 {
     <div class="card mb-3">
-        <div class="card-header"><strong>@grupo.Key</strong></div>
+        <div class="card-header d-flex justify-content-between align-items-center gap-2"><strong>@grupo.Key</strong><span class="badge bg-primary">@grupo.Count() na fila</span></div>
         <div class="card-body">
-            <table class="table table-striped mb-0">
-                <thead>
-                    <tr>
-                        <th>Posicao</th>
-                        <th>Aluno</th>
-                        <th>Data da solicitacao</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in grupo)
-                    {
-                        <tr>
-                            <td>@item.Posicao</td>
-                            <td>@item.Aluno?.Nome</td>
-                            <td>@item.DataSolicitacao.ToString("dd/MM/yyyy HH:mm")</td>
-                            <td>
-                                <form method="post" asp-page-handler="Remover" asp-route-id="@item.Id">
-                                    <button type="submit" class="btn btn-sm btn-danger">Remover da fila</button>
-                                </form>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+            @foreach (var item in grupo)
+            {
+                <div class="fila-item">
+                    <span class="posicao">@(item.Posicao)º</span>
+                    <div class="flex-grow-1"><strong>@item.Aluno?.Nome</strong><div class="text-muted small">aguardando desde @item.DataSolicitacao.ToString("dd/MM/yyyy HH:mm")</div></div>
+                    <form method="post" asp-page-handler="Remover" asp-route-id="@item.Id">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Confirma a remoção deste aluno da lista de espera?')">Remover</button>
+                    </form>
+                </div>
+            }
         </div>
     </div>
 }

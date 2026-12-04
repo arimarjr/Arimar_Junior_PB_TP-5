@@ -3,21 +3,24 @@
 @{
     ViewData["Title"] = "Certificado";
 }
-
 @if (Model.Certificado == null)
 {
-    <div class="alert alert-warning">Certificado nao encontrado.</div>
+    <div class="card form-card"><div class="card-body"><h1 class="h4">Certificado não encontrado</h1><p>O certificado ainda não está disponível para esta matrícula.</p><a asp-page="Detalhes" asp-route-id="@RouteData.Values["id"]" class="btn btn-outline-secondary">Voltar</a></div></div>
 }
 else
 {
     var matricula = Model.Certificado.Matricula;
-    <div class="certificado border border-4 border-primary p-5 text-center">
-        <h1 class="mb-4">Certificado de Conclusao</h1>
-        <p class="fs-5">Certificamos que <strong>@matricula?.Aluno?.Nome</strong> concluiu o curso <strong>@matricula?.Curso?.Nome</strong>, com carga horaria de @matricula?.Curso?.CargaHoraria horas.</p>
-        <p class="mt-4">Data de emissao: @Model.Certificado.DataEmissao.ToString("dd/MM/yyyy")</p>
-        <p>Codigo de autenticacao: @Model.Certificado.CodigoAutenticacao</p>
+    <div class="certificado">
+        <p class="text-uppercase fw-bold">SaberOnline</p>
+        <h1>Certificado de Conclusão</h1>
+        <p>Certificamos que</p>
+        <strong class="certificado-nome">@matricula?.Aluno?.Nome</strong>
+        <p class="fs-5">concluiu o curso <strong>@matricula?.Curso?.Nome</strong>, com carga horária de @matricula?.Curso?.CargaHoraria horas.</p>
+        <p>Data de emissão: @Model.Certificado.DataEmissao.ToString("dd/MM/yyyy")</p>
+        <div class="certificado-codigo">Código de autenticação: <strong>@Model.Certificado.CodigoAutenticacao</strong></div>
     </div>
     <div class="mt-3 text-center nao-imprimir">
         <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir</button>
+        <a asp-page="Detalhes" asp-route-id="@RouteData.Values["id"]" class="btn btn-outline-secondary">Voltar</a>
     </div>
 }

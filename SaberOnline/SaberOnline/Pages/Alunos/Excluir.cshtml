@@ -4,7 +4,7 @@
     ViewData["Title"] = "Excluir aluno";
 }
 
-<div class="card">
+<div class="card form-card">
     <div class="card-header">
         <h4 class="mb-0">Excluir aluno</h4>
     </div>
@@ -13,10 +13,12 @@
         {
             <div class="alert alert-danger">@Model.MensagemErro</div>
         }
-        <p>Deseja realmente excluir o aluno <strong>@Model.Aluno.Nome</strong>?</p>
+        <p>Aluno: <strong>@Model.Aluno.Nome</strong></p>
+        <p>E-mail: @Model.Aluno.Email</p>
+        <p class="text-danger">Deseja realmente excluir este aluno? Esta ação não pode ser desfeita.</p>
         <form method="post">
             <button type="submit" class="btn btn-danger">Excluir</button>
-            <a asp-page="Index" class="btn btn-secondary">Voltar</a>
+            <a asp-page="Index" class="btn btn-outline-secondary">Voltar</a>
         </form>
     </div>
 </div>

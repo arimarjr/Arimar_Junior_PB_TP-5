@@ -2,24 +2,31 @@
 @model SaberOnline.Pages.Matriculas.AvaliarModel
 @{
     ViewData["Title"] = "Avaliar curso";
+    var nomes = new[] { "Ruim", "Fraco", "Regular", "Bom", "Excelente" };
 }
-
-<div class="card">
-    <div class="card-header">
-        <h4 class="mb-0">Avaliar curso</h4>
-    </div>
+<div class="card form-card">
+    <div class="card-header"><h4 class="mb-0">Avaliar curso</h4></div>
     <div class="card-body">
+        <p class="text-muted">Selecione uma nota para o curso.</p>
         <form method="post">
+            <fieldset class="mb-4">
+                <legend class="fs-6 fw-bold">Nota</legend>
+                <div class="nota-opcoes">
+                    @for (int nota = 1; nota <= 5; nota++)
+                    {
+                        <div>
+                            <input class="btn-check" type="radio" asp-for="Nota" id="nota-@nota" value="@nota" />
+                            <label class="btn btn-outline-primary w-100" for="nota-@nota"><span class="estrela">★</span>@nota - @nomes[nota - 1]</label>
+                        </div>
+                    }
+                </div>
+            </fieldset>
             <div class="mb-3">
-                <label asp-for="Nota" class="form-label">Nota</label>
-                <select asp-for="Nota" asp-items="Model.Notas" class="form-select"></select>
-            </div>
-            <div class="mb-3">
-                <label asp-for="Comentario" class="form-label">Comentario</label>
+                <label asp-for="Comentario" class="form-label">Comentário</label>
                 <textarea asp-for="Comentario" class="form-control" rows="3" maxlength="300"></textarea>
             </div>
-            <button type="submit" class="btn btn-primary">Enviar avaliacao</button>
-            <a asp-page="Detalhes" asp-route-id="@RouteData.Values["id"]" class="btn btn-secondary">Voltar</a>
+            <button type="submit" class="btn btn-primary">Enviar avaliação</button>
+            <a asp-page="Detalhes" asp-route-id="@RouteData.Values["id"]" class="btn btn-outline-secondary">Voltar</a>
         </form>
     </div>
 </div>

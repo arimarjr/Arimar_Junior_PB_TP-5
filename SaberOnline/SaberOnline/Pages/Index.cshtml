@@ -1,57 +1,29 @@
-﻿@page
+@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Inicio";
+    ViewData["Title"] = "Início";
 }
 
-<h2 class="mb-4">Painel do SaberOnline</h2>
-
+<section class="hero">
+    <h1>Saber Online</h1>
+    <p>Gestão de cursos, alunos e matrículas.</p>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-light" asp-page="/Matriculas/Nova">Nova matrícula</a>
+        <a class="btn btn-outline-light" asp-page="/Cursos/Index">Ver cursos</a>
+    </div>
+</section>
+<div class="page-header"><div><h1>Visão geral</h1><p>Resumo dos cadastros.</p></div></div>
 <div class="row g-3 mb-4">
-    <div class="col-md-3">
-        <div class="card card-painel text-center">
-            <div class="card-body">
-                <div class="numero-painel">@Model.TotalAlunos</div>
-                <div>Alunos cadastrados</div>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card card-painel text-center">
-            <div class="card-body">
-                <div class="numero-painel">@Model.TotalCursos</div>
-                <div>Cursos</div>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card card-painel text-center">
-            <div class="card-body">
-                <div class="numero-painel">@Model.MatriculasEmAndamento</div>
-                <div>Matriculas em andamento</div>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card card-painel text-center">
-            <div class="card-body">
-                <div class="numero-painel">@Model.AlunosNaFila</div>
-                <div>Alunos na lista de espera</div>
-            </div>
-        </div>
-    </div>
+    <div class="col-6 col-lg-3"><div class="card card-painel"><div class="card-body"><div class="numero-painel">@Model.TotalCursos</div><div class="painel-label">Cursos cadastrados</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card card-painel"><div class="card-body"><div class="numero-painel">@Model.TotalAlunos</div><div class="painel-label">Alunos cadastrados</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card card-painel"><div class="card-body"><div class="numero-painel">@Model.MatriculasEmAndamento</div><div class="painel-label">Matrículas em andamento</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card card-painel"><div class="card-body"><div class="numero-painel">@Model.AlunosNaFila</div><div class="painel-label">Alunos na fila</div></div></div></div>
 </div>
-
+<div class="page-header"><div><h1>Acesso rápido</h1></div></div>
 <div class="row g-3">
-    <div class="col-md-3 d-grid">
-        <a class="btn btn-primary btn-lg" href="/Matriculas/Nova">Nova matricula</a>
-    </div>
-    <div class="col-md-3 d-grid">
-        <a class="btn btn-success btn-lg" href="/Cursos">Cursos</a>
-    </div>
-    <div class="col-md-3 d-grid">
-        <a class="btn btn-warning btn-lg" href="/ListaEspera">Lista de espera</a>
-    </div>
-    <div class="col-md-3 d-grid">
-        <a class="btn btn-secondary btn-lg" href="/Relatorio">Relatorio</a>
-    </div>
+    <div class="col-sm-6 col-lg"><a class="card atalho" asp-page="/Cursos/Index"><div class="card-body"><h3>Cursos</h3><p>Consulte os cursos disponíveis.</p></div></a></div>
+    <div class="col-sm-6 col-lg"><a class="card atalho" asp-page="/Alunos/Index"><div class="card-body"><h3>Alunos</h3><p>Gerencie os alunos cadastrados.</p></div></a></div>
+    <div class="col-sm-6 col-lg"><a class="card atalho" asp-page="/Matriculas/Index"><div class="card-body"><h3>Matrículas</h3><p>Acompanhe as matrículas.</p></div></a></div>
+    <div class="col-sm-6 col-lg"><a class="card atalho" asp-page="/ListaEspera/Index"><div class="card-body"><h3>Lista de espera</h3><p>Veja quem aguarda uma vaga.</p></div></a></div>
+    <div class="col-sm-6 col-lg"><a class="card atalho" asp-page="/Relatorio/Index"><div class="card-body"><h3>Relatório</h3><p>Confira os resultados por curso.</p></div></a></div>
 </div>

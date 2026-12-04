@@ -1,71 +1,52 @@
-﻿<!DOCTYPE html>
+@{
+    var pagina = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+}
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - SaberOnline</title>
-    <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/SaberOnline.styles.css" asp-append-version="true" />
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-lg navbar-dark">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">SaberOnline</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                <a class="navbar-brand" asp-page="/Index"><span class="marca">S</span> Saber Online</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navegacao" aria-controls="navegacao" aria-expanded="false" aria-label="Abrir navegação">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" href="/">Inicio</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" href="/Cursos">Cursos</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" href="/Alunos">Alunos</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" href="/Matriculas">Matriculas</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" href="/ListaEspera">Lista de espera</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" href="/Relatorio">Relatorio</a>
-                        </li>
+                <div class="collapse navbar-collapse" id="navegacao">
+                    <ul class="navbar-nav ms-auto gap-lg-1">
+                        <li class="nav-item"><a class="nav-link @(pagina == "/Index" ? "active" : "")" asp-page="/Index">Início</a></li>
+                        <li class="nav-item"><a class="nav-link @(pagina.StartsWith("/Cursos/") ? "active" : "")" asp-page="/Cursos/Index">Cursos</a></li>
+                        <li class="nav-item"><a class="nav-link @(pagina.StartsWith("/Alunos/") || pagina.StartsWith("/Notificacoes/") ? "active" : "")" asp-page="/Alunos/Index">Alunos</a></li>
+                        <li class="nav-item"><a class="nav-link @(pagina.StartsWith("/Matriculas/") && pagina != "/Matriculas/Nova" ? "active" : "")" asp-page="/Matriculas/Index">Matrículas</a></li>
+                        <li class="nav-item"><a class="nav-link @(pagina == "/Matriculas/Nova" ? "active" : "")" asp-page="/Matriculas/Nova">Nova matrícula</a></li>
+                        <li class="nav-item"><a class="nav-link @(pagina.StartsWith("/ListaEspera/") ? "active" : "")" asp-page="/ListaEspera/Index">Lista de espera</a></li>
+                        <li class="nav-item"><a class="nav-link @(pagina.StartsWith("/Relatorio/") ? "active" : "")" asp-page="/Relatorio/Index">Relatório</a></li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @if (TempData["Mensagem"] != null)
-            {
-                <div class="alert alert-success">@TempData["Mensagem"]</div>
-            }
-            @if (TempData["Erro"] != null)
-            {
-                <div class="alert alert-danger">@TempData["Erro"]</div>
-            }
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            SaberOnline - Projeto de Bloco TP5
-        </div>
-    </footer>
-
+    <main class="container py-4 py-lg-5">
+        @if (TempData["Mensagem"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">@TempData["Mensagem"]<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button></div>
+        }
+        @if (TempData["Erro"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">@TempData["Erro"]<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button></div>
+        }
+        @RenderBody()
+    </main>
+    <footer class="footer"><div class="container">SaberOnline - 2026</div></footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -1,61 +1,79 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+:root {
+  --principal: #1E3A8A;
+  --destaque: #0EA5E9;
+  --fundo: #F4F6FA;
+  --texto: #1F2937;
+  --sucesso: #15803D;
+  --atencao: #B45309;
+  --erro: #B91C1C;
+  --neutro: #6B7280;
 }
 
 body {
-  margin-bottom: 60px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
-}
-
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
-}
-
-.card {
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-}
-
-.card-painel {
-  border-top: 4px solid #0d6efd;
-}
-
-.numero-painel {
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: #0d6efd;
-}
-
-.certificado {
-  font-family: Georgia, "Times New Roman", serif;
-  background-color: #fffdf5;
-  line-height: 1.8;
-}
-
+main { flex: 1; }
+a { color: var(--principal); }
+.page-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.page-header h1 { font-size: 1.8rem; font-weight: 750; margin: 0 0 .25rem; color: var(--principal); }
+.page-header p { color: var(--neutro); margin: 0; }
+.card { border: 0; border-radius: 12px; box-shadow: 0 4px 18px rgba(30, 58, 138, .08); overflow: hidden; }
+.card-header { background: #fff; border-bottom: 1px solid #e8edf5; padding: 1.1rem 1.35rem; }
+.card-body { padding: 1.35rem; }
+.form-card { max-width: 860px; margin: 0 auto; }
+.form-card form .form-label { font-weight: 600; }
+.btn { border-radius: 8px; font-weight: 600; }
+.btn-primary { background: var(--principal); border-color: var(--principal); }
+.btn-primary:hover { background: #172f70; border-color: #172f70; }
+.btn-success, .bg-success { background-color: var(--sucesso) !important; }
+.btn-success { border-color: var(--sucesso); }
+.bg-primary { background-color: var(--principal) !important; }
+.bg-danger { background-color: var(--erro) !important; }
+.bg-secondary { background-color: var(--neutro) !important; }
+.btn:focus-visible, .form-control:focus, .form-select:focus, .form-check-input:focus, a:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; box-shadow: 0 0 0 .2rem rgba(14, 165, 233, .2); }
+.table { vertical-align: middle; margin-bottom: 0; }
+.table thead th { background: #edf2f9; color: #475569; font-size: .79rem; text-transform: uppercase; letter-spacing: .035em; white-space: nowrap; border: 0; }
+.table th, .table td { padding: .85rem .75rem; }
+.table tbody tr:hover > * { background: #f3f8ff; }
+.table-responsive { border-radius: 8px; }
+.acoes { display: flex; flex-wrap: wrap; gap: .35rem; }
+.badge { border-radius: 999px; padding: .45em .75em; }
+.card-painel { border-top: 4px solid var(--destaque); height: 100%; }
+.numero-painel { font-size: 2rem; font-weight: 750; color: var(--principal); line-height: 1.2; }
+.painel-label { color: var(--neutro); font-size: .9rem; }
+.hero { background: linear-gradient(120deg, #1e3a8a, #2563a0); border-radius: 16px; color: white; padding: clamp(1.5rem, 4vw, 3rem); margin-bottom: 1.5rem; }
+.hero h1 { font-weight: 800; }
+.hero p { color: #e0efff; font-size: 1.1rem; }
+.atalho { display: block; height: 100%; color: var(--texto); text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.atalho:hover { color: var(--principal); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(30, 58, 138, .14); }
+.atalho h3 { font-size: 1.1rem; font-weight: 700; color: var(--principal); }
+.atalho p { color: var(--neutro); font-size: .9rem; margin: 0; }
+.linha-tempo { display: flex; flex-wrap: wrap; gap: .5rem; }
+.linha-tempo span { padding: .5rem .85rem; border-radius: 999px; background: #eef0f4; color: var(--neutro); font-size: .9rem; font-weight: 600; }
+.linha-tempo .feito { color: var(--sucesso); background: #e6f5eb; }
+.fila-item, .notificacao-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #edf0f5; }
+.fila-item:last-child, .notificacao-item:last-child { border-bottom: 0; }
+.posicao { flex: 0 0 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; background: #eaf3ff; color: var(--principal); font-weight: 750; }
+.nota-opcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: .5rem; }
+.nota-opcoes .btn { padding: .8rem .35rem; }
+.nota-opcoes .estrela { display: block; font-size: 1.6rem; }
+.nota-opcoes .btn-check:focus-visible + .btn { outline: 2px solid var(--destaque); outline-offset: 2px; }
+.certificado { position: relative; border: 8px double var(--principal); border-radius: 12px; padding: clamp(2rem, 6vw, 5rem); background: #fff; text-align: center; line-height: 1.8; }
+.certificado::before, .certificado::after { content: ""; position: absolute; width: 45px; height: 45px; border-color: var(--destaque); border-style: solid; }
+.certificado::before { top: 12px; left: 12px; border-width: 3px 0 0 3px; }
+.certificado::after { bottom: 12px; right: 12px; border-width: 0 3px 3px 0; }
+.certificado h1 { color: var(--principal); font-family: Georgia, serif; }
+.certificado-nome { display: block; font-family: Georgia, serif; color: var(--principal); font-size: clamp(1.6rem, 4vw, 2.7rem); margin: 1.5rem 0; }
+.certificado-codigo { background: #edf5ff; padding: .75rem; margin-top: 2rem; overflow-wrap: anywhere; }
 @media print {
-  header, footer, .nao-imprimir {
-    display: none !important;
-  }
-
-  body {
-    margin-bottom: 0;
-  }
+  .navbar, footer, .alert, .nao-imprimir { display: none !important; }
+  body { background: #fff; }
+  main, .container { width: 100%; max-width: none; padding: 0 !important; }
+  .certificado { box-shadow: none; break-inside: avoid; }
 }

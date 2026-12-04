@@ -2,25 +2,48 @@
 @model SaberOnline.Pages.Matriculas.IndexModel
 @using System.Globalization
 @{
-    ViewData["Title"] = "Matriculas";
+    ViewData["Title"] = "Matrículas";
     var culturaBr = new CultureInfo("pt-BR");
 }
 
+<div class="page-header"><div><h1>Matrículas</h1><p>Acompanhe e filtre as matrículas dos alunos.</p></div><a class="btn btn-primary" asp-page="Nova">Nova matrícula</a></div>
 <div class="card">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <h4 class="mb-0">Matriculas</h4>
-        <a class="btn btn-primary" asp-page="Nova">Nova matricula</a>
-    </div>
     <div class="card-body">
-        <table class="table table-striped">
+        <form method="get" class="row g-3 mb-3">
+            <div class="col-md-4">
+                <label asp-for="Busca" class="form-label">Aluno</label>
+                <input asp-for="Busca" class="form-control" placeholder="Nome ou e-mail" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="CursoId" class="form-label">Curso</label>
+                <select asp-for="CursoId" asp-items="Model.Cursos" class="form-select">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Situacao" class="form-label">Situação</label>
+                <select asp-for="Situacao" class="form-select">
+                    <option value="">Todas</option>
+                    <option value="Cursando">Cursando</option>
+                    <option value="Concluido">Concluído</option>
+                    <option value="Cancelado">Cancelado</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Filtrar</button>
+                <a asp-page="Index" class="btn btn-secondary">Limpar</a>
+            </div>
+        </form>
+        <p>@Model.TotalMatriculas matrícula(s)</p>
+        <div class="table-responsive"><table class="table table-hover">
             <thead>
                 <tr>
                     <th>Aluno</th>
                     <th>Curso</th>
-                    <th>Data de inicio</th>
-                    <th>Situacao</th>
+                    <th>Data de início</th>
+                    <th>Situação</th>
                     <th>Pagamento</th>
-                    <th>Valor pago</th>
+                    <th class="text-end">Valor pago</th>
                     <th></th>
                 </tr>
             </thead>
@@ -33,13 +56,32 @@
                         <td>@matricula.Aluno?.Nome</td>
                         <td>@matricula.Curso?.Nome</td>
                         <td>@matricula.DataInicio.ToString("dd/MM/yyyy")</td>
-                        <td><span class="badge @corSituacao">@matricula.Situacao</span></td>
+                        <td><span class="badge @corSituacao">@(matricula.Situacao == "Concluido" ? "Concluído" : matricula.Situacao)</span></td>
                         <td><span class="badge @corPagamento">@matricula.StatusPagamento</span></td>
-                        <td>@matricula.ValorPago.ToString("C", culturaBr)</td>
-                        <td><a class="btn btn-sm btn-secondary" asp-page="Detalhes" asp-route-id="@matricula.Id">Detalhes</a></td>
+                        <td class="text-end">@matricula.ValorPago.ToString("C", culturaBr)</td>
+                        <td><a class="btn btn-sm btn-outline-primary" asp-page="Detalhes" asp-route-id="@matricula.Id">Detalhes</a></td>
                     </tr>
                 }
             </tbody>
-        </table>
+        </table></div>
+        @if (Model.TotalPaginas > 1)
+        {
+            <nav class="mt-3" aria-label="Paginação de matrículas">
+                <ul class="pagination">
+                    <li class="page-item @(Model.Pagina == 1 ? "disabled" : "")">
+                        <a class="page-link" asp-route-Busca="@Model.Busca" asp-route-CursoId="@Model.CursoId" asp-route-Situacao="@Model.Situacao" asp-route-Pagina="@(Model.Pagina - 1)">Anterior</a>
+                    </li>
+                    @for (int pagina = 1; pagina <= Model.TotalPaginas; pagina++)
+                    {
+                        <li class="page-item @(pagina == Model.Pagina ? "active" : "")">
+                            <a class="page-link" asp-route-Busca="@Model.Busca" asp-route-CursoId="@Model.CursoId" asp-route-Situacao="@Model.Situacao" asp-route-Pagina="@pagina">@pagina</a>
+                        </li>
+                    }
+                    <li class="page-item @(Model.Pagina == Model.TotalPaginas ? "disabled" : "")">
+                        <a class="page-link" asp-route-Busca="@Model.Busca" asp-route-CursoId="@Model.CursoId" asp-route-Situacao="@Model.Situacao" asp-route-Pagina="@(Model.Pagina + 1)">Próxima</a>
+                    </li>
+                </ul>
+            </nav>
+        }
     </div>
 </div>

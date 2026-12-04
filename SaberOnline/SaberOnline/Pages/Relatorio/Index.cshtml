@@ -2,52 +2,38 @@
 @model SaberOnline.Pages.Relatorio.IndexModel
 @using System.Globalization
 @{
-    ViewData["Title"] = "Relatorio gerencial";
+    ViewData["Title"] = "Relatório gerencial";
     var culturaBr = new CultureInfo("pt-BR");
+    var avaliados = Model.Itens.Where(i => i.NotaMedia > 0).ToList();
 }
-
-<div class="card">
-    <div class="card-header">
-        <h4 class="mb-0">Relatorio gerencial</h4>
-    </div>
-    <div class="card-body">
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Curso</th>
-                    <th>Cursando</th>
-                    <th>Concluidos</th>
-                    <th>Cancelados</th>
-                    <th>Na fila</th>
-                    <th>Valor recebido</th>
-                    <th>Nota media</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.Itens)
-                {
-                    <tr>
-                        <td>@item.Curso</td>
-                        <td>@item.Cursando</td>
-                        <td>@item.Concluidos</td>
-                        <td>@item.Cancelados</td>
-                        <td>@item.NaFila</td>
-                        <td>@item.ValorRecebido.ToString("C", culturaBr)</td>
-                        <td>@(item.NotaMedia == 0 ? "Sem avaliacao" : item.NotaMedia.ToString("0.0", culturaBr))</td>
-                    </tr>
-                }
-            </tbody>
-            <tfoot>
-                <tr class="fw-bold">
-                    <td>Total</td>
-                    <td>@Model.Itens.Sum(i => i.Cursando)</td>
-                    <td>@Model.Itens.Sum(i => i.Concluidos)</td>
-                    <td>@Model.Itens.Sum(i => i.Cancelados)</td>
-                    <td>@Model.Itens.Sum(i => i.NaFila)</td>
-                    <td>@Model.Itens.Sum(i => i.ValorRecebido).ToString("C", culturaBr)</td>
-                    <td></td>
-                </tr>
-            </tfoot>
-        </table>
-    </div>
+<div class="page-header"><div><h1>Relatório gerencial</h1><p>Atividades por curso.</p></div></div>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-2"><div class="card card-painel"><div class="card-body"><div class="numero-painel">@Model.Itens.Sum(i => i.Cursando)</div><div class="painel-label">Cursando</div></div></div></div>
+    <div class="col-6 col-lg-2"><div class="card card-painel"><div class="card-body"><div class="numero-painel">@Model.Itens.Sum(i => i.Concluidos)</div><div class="painel-label">Concluídos</div></div></div></div>
+    <div class="col-6 col-lg-2"><div class="card card-painel"><div class="card-body"><div class="numero-painel">@Model.Itens.Sum(i => i.Cancelados)</div><div class="painel-label">Cancelados</div></div></div></div>
+    <div class="col-6 col-lg-2"><div class="card card-painel"><div class="card-body"><div class="numero-painel">@Model.Itens.Sum(i => i.NaFila)</div><div class="painel-label">Na fila</div></div></div></div>
+    <div class="col-6 col-lg-2"><div class="card card-painel"><div class="card-body"><div class="fs-5 fw-bold text-primary">@Model.Itens.Sum(i => i.ValorRecebido).ToString("C", culturaBr)</div><div class="painel-label">Valor recebido</div></div></div></div>
+    <div class="col-6 col-lg-2"><div class="card card-painel"><div class="card-body"><div class="fs-5 fw-bold text-primary">@(avaliados.Count == 0 ? "-" : avaliados.Average(i => i.NotaMedia).ToString("0.0", culturaBr))</div><div class="painel-label">Média dos cursos avaliados</div></div></div></div>
 </div>
+<div class="card"><div class="card-body"><div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th>Curso</th><th class="text-end">Cursando</th><th class="text-end">Concluídos</th><th class="text-end">Cancelados</th><th class="text-end">Na fila</th><th class="text-end">Valor recebido</th><th class="text-end">Nota média</th></tr></thead>
+        <tbody>
+            @foreach (var item in Model.Itens)
+            {
+                var total = item.Cursando + item.Concluidos + item.Cancelados;
+                var percentual = total == 0 ? 0 : (int)Math.Round(100.0 * item.Concluidos / total);
+                <tr>
+                    <td>@item.Curso</td>
+                    <td class="text-end">@item.Cursando</td>
+                    <td class="text-end">@item.Concluidos <span class="text-muted small">(@percentual%)</span><div class="progress" role="progressbar" aria-label="Conclusão" aria-valuenow="@percentual" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-success" style="width: @percentual%"></div></div></td>
+                    <td class="text-end">@item.Cancelados</td>
+                    <td class="text-end">@item.NaFila</td>
+                    <td class="text-end">@item.ValorRecebido.ToString("C", culturaBr)</td>
+                    <td class="text-end">@(item.NotaMedia == 0 ? "Sem avaliação" : item.NotaMedia.ToString("0.0", culturaBr))</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot><tr class="fw-bold"><td>Total</td><td class="text-end">@Model.Itens.Sum(i => i.Cursando)</td><td class="text-end">@Model.Itens.Sum(i => i.Concluidos)</td><td class="text-end">@Model.Itens.Sum(i => i.Cancelados)</td><td class="text-end">@Model.Itens.Sum(i => i.NaFila)</td><td class="text-end">@Model.Itens.Sum(i => i.ValorRecebido).ToString("C", culturaBr)</td><td></td></tr></tfoot>
+    </table>
+</div></div></div>
